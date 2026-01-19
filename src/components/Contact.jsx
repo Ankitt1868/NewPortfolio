@@ -29,15 +29,42 @@ const Contact = () => {
     ];
 
     const [message, setMessage] = useState("");
+    const [status, setStatus] = useState("");
+
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        setStatus("Sending...");
+
+        const formData = new FormData(e.target);
+        formData.append(
+            "access_key",
+            import.meta.env.VITE_WEB3FORMS_KEY
+        );
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData,
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                setStatus("Message sent successfully ✅");
+                e.target.reset();
+                setMessage("");
+            } else {
+                setStatus("Something went wrong ❌");
+            }
+        } catch (err) {
+            setStatus("Network error ❌");
+        }
+    };
 
     return (
         <section
             id="contact"
-            className="
-                py-24 scroll-mt-24
-                bg-[var(--bg-main)]
-                transition-colors duration-300
-            "
+            className="py-24 scroll-mt-24 bg-[var(--bg-main)] transition-colors duration-300"
         >
             <div className="max-w-7xl mx-auto px-6">
 
@@ -72,11 +99,7 @@ const Contact = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6 }}
                         viewport={{ once: true }}
-                        className="
-                            rounded-2xl p-8 shadow-sm
-                            bg-[var(--bg-card)]
-                            border
-                        "
+                        className="bg-[var(--bg-card)] rounded-2xl p-8 shadow-sm border"
                     >
                         <h3 className="text-xl font-semibold mb-6 text-[var(--text-main)]">
                             Contact Information
@@ -90,12 +113,7 @@ const Contact = () => {
                             ].map((item, i) => (
                                 <div
                                     key={i}
-                                    className="
-                                        flex items-center gap-4
-                                        bg-[var(--bg-main)]
-                                        p-4 rounded-xl
-                                        border
-                                    "
+                                    className="flex items-center gap-4 bg-[var(--bg-main)] p-4 rounded-xl border"
                                 >
                                     <item.icon className="w-5 h-5 text-blue-600" />
                                     <span className="text-[var(--text-main)]">
@@ -116,13 +134,7 @@ const Contact = () => {
                                     href="https://github.com/Ankitt1868"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="
-                                        w-11 h-11 rounded-lg
-                                        bg-[var(--bg-main)]
-                                        flex items-center justify-center
-                                        hover:scale-105 transition
-                                        border
-                                    "
+                                    className="w-11 h-11 rounded-lg bg-[var(--bg-main)] flex items-center justify-center border hover:scale-105 transition"
                                 >
                                     <Github className="w-5 h-5" />
                                 </a>
@@ -131,28 +143,11 @@ const Contact = () => {
                                     href="https://www.linkedin.com/in/ankit-tiwari0123/"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="
-                                        w-11 h-11 rounded-lg
-                                        bg-[var(--bg-main)]
-                                        flex items-center justify-center
-                                        hover:scale-105 transition
-                                        border
-                                    "
+                                    className="w-11 h-11 rounded-lg bg-[var(--bg-main)] flex items-center justify-center border hover:scale-105 transition"
                                 >
                                     <Linkedin className="w-5 h-5 text-blue-600" />
                                 </a>
                             </div>
-                        </div>
-
-                        {/* TIPS */}
-                        <div className="mt-10 bg-[var(--bg-main)] rounded-xl p-5 border">
-                            <h4 className="font-semibold mb-2 text-[var(--text-main)]">
-                                Quick Tips
-                            </h4>
-                            <ul className="text-sm text-[var(--text-muted)] space-y-1">
-                                <li>• I usually respond within 24 hours</li>
-                                <li>• Mention project details for faster response</li>
-                            </ul>
                         </div>
                     </motion.div>
 
@@ -162,11 +157,7 @@ const Contact = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6 }}
                         viewport={{ once: true }}
-                        className="
-                            bg-[var(--bg-card)]
-                            rounded-2xl p-8 shadow-sm
-                            border
-                        "
+                        className="bg-[var(--bg-card)] rounded-2xl p-8 shadow-sm border"
                     >
                         <h3 className="text-xl font-semibold text-[var(--text-main)] mb-2">
                             Send a Message
@@ -176,28 +167,35 @@ const Contact = () => {
                             Fill out the form below and I’ll get back to you as soon as possible.
                         </p>
 
-                        <form className="space-y-5">
+                        <form onSubmit={onSubmit} className="space-y-5">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <input
                                     type="text"
+                                    name="name"
                                     placeholder="Your Name"
+                                    required
                                     className="input-field"
                                 />
                                 <input
                                     type="email"
+                                    name="email"
                                     placeholder="Your Email"
+                                    required
                                     className="input-field"
                                 />
                             </div>
 
                             <input
                                 type="text"
+                                name="subject"
                                 placeholder="Subject (Optional)"
                                 className="input-field"
                             />
 
                             <textarea
+                                name="message"
                                 rows="5"
+                                required
                                 placeholder="Your Message"
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
@@ -206,15 +204,17 @@ const Contact = () => {
 
                             <button
                                 type="submit"
-                                className="
-                                    w-full flex items-center justify-center gap-2
-                                    bg-blue-600 text-white py-3 rounded-lg
-                                    hover:bg-blue-700 transition
-                                "
+                                className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition"
                             >
                                 <Send className="w-4 h-4" />
                                 Send Message
                             </button>
+
+                            {status && (
+                                <p className="text-sm text-center text-blue-600 mt-2">
+                                    {status}
+                                </p>
+                            )}
 
                             {/* QUICK TEMPLATES */}
                             <div className="mt-8">
@@ -228,12 +228,7 @@ const Contact = () => {
                                             key={index}
                                             type="button"
                                             onClick={() => setMessage(template.message)}
-                                            className="
-                                                text-left p-4 rounded-xl
-                                                bg-[var(--bg-main)]
-                                                hover:bg-blue-600/10
-                                                border transition
-                                            "
+                                            className="text-left p-4 rounded-xl bg-[var(--bg-main)] hover:bg-blue-600/10 border transition"
                                         >
                                             <h5 className="font-medium text-[var(--text-main)]">
                                                 {template.title}
