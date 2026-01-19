@@ -32,7 +32,7 @@ const Contact = () => {
     const [status, setStatus] = useState("");
 
     const onSubmit = async (e) => {
-        e.preventDefault();
+        e.preventDefault(); // 🔥 VERY IMPORTANT (prevents page reload)
         setStatus("Sending...");
 
         const formData = new FormData(e.target);
@@ -56,7 +56,7 @@ const Contact = () => {
             } else {
                 setStatus("Something went wrong ❌");
             }
-        } catch (err) {
+        } catch (error) {
             setStatus("Network error ❌");
         }
     };
@@ -172,15 +172,15 @@ const Contact = () => {
                                 <input
                                     type="text"
                                     name="name"
-                                    placeholder="Your Name"
                                     required
+                                    placeholder="Your Name"
                                     className="input-field"
                                 />
                                 <input
                                     type="email"
                                     name="email"
-                                    placeholder="Your Email"
                                     required
+                                    placeholder="Your Email"
                                     className="input-field"
                                 />
                             </div>
