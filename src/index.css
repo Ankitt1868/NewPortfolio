@@ -3,8 +3,49 @@
 @tailwind utilities;
 html {
     scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+
+/* ========== GLOBAL THEME COLORS ========== */
+
+:root {
+    --bg-main: #ffffff;
+    --bg-section: #f9fafb;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+.dark {
+    --bg-main: #020617;
+    --bg-section: #020617;
+    --bg-card: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #1e293b;
+}
+
+.input-field {
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #2563eb;
 }

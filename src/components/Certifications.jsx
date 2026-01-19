@@ -1,70 +1,97 @@
+import { motion } from "framer-motion";
+import { Award, ExternalLink } from "lucide-react";
+import { portfolioData } from "../data/personalData";
+
 const Certifications = () => {
+    const { certifications } = portfolioData;
+
     return (
-        <section id="certifications" className="py-20 bg-white">
+        <section
+            id="certifications"
+            className="
+                py-24 scroll-mt-24
+                bg-[var(--bg-main)]
+                transition-colors duration-300
+            "
+        >
             <div className="max-w-6xl mx-auto px-6">
 
-                {/* Section Title */}
-                <h2 className="text-3xl font-bold text-gray-900 mb-12">
-                    Certifications
-                </h2>
+                {/* ================= HEADING ================= */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className="mb-16"
+                >
+                    <h2 className="text-3xl md:text-4xl font-bold flex items-center gap-3 text-[var(--text-main)]">
+                        <Award className="text-pink-600" />
+                        Certifications
+                    </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <p className="mt-3 max-w-xl text-[var(--text-muted)]">
+                        Industry-recognized certifications validating my expertise in
+                        full-stack development, AI, cloud, and backend technologies.
+                    </p>
+                </motion.div>
 
-                    {/* Certificate Card */}
-                    <div className="border rounded-lg p-6 hover:shadow-md transition">
-                        <h3 className="font-semibold text-lg text-gray-800">
-                            Oracle Cloud Infrastructure (OCI) – AI Foundations Associate
-                        </h3>
-                        <p className="text-gray-600 mt-2">
-                            Oracle • 2025
-                        </p>
-                    </div>
+                {/* ================= GRID ================= */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {certifications.map((cert, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 25 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.08 }}
+                            className="
+                                relative rounded-2xl p-6 border
+                                bg-[var(--bg-card)]
+                                hover:shadow-xl hover:-translate-y-1
+                                transition-all duration-300
+                            "
+                        >
+                            {/* VERIFIED BADGE */}
+                            <span
+                                className="
+                                    absolute -top-3 right-4
+                                    text-[10px] font-semibold
+                                    bg-green-500/10 text-green-600
+                                    px-3 py-1 rounded-full
+                                "
+                            >
+                                Verified
+                            </span>
 
-                    <div className="border rounded-lg p-6 hover:shadow-md transition">
-                        <h3 className="font-semibold text-lg text-gray-800">
-                            Docker Foundations Professional Certificate
-                        </h3>
-                        <p className="text-gray-600 mt-2">
-                            Docker / LinkedIn Learning • 2025
-                        </p>
-                    </div>
+                            {/* TITLE */}
+                            <h3 className="text-lg font-semibold leading-snug text-[var(--text-main)]">
+                                {cert.title}
+                            </h3>
 
-                    <div className="border rounded-lg p-6 hover:shadow-md transition">
-                        <h3 className="font-semibold text-lg text-gray-800">
-                            Microsoft Azure AI Essentials
-                        </h3>
-                        <p className="text-gray-600 mt-2">
-                            Microsoft / LinkedIn Learning • 2025
-                        </p>
-                    </div>
+                            {/* PROVIDER */}
+                            <p className="mt-2 text-sm text-[var(--text-muted)]">
+                                {cert.provider}
+                                {cert.year && ` • ${cert.year}`}
+                            </p>
 
-                    <div className="border rounded-lg p-6 hover:shadow-md transition">
-                        <h3 className="font-semibold text-lg text-gray-800">
-                            Full Stack Web Developer (105+ Hours)
-                        </h3>
-                        <p className="text-gray-600 mt-2">
-                            LinkedIn Learning
-                        </p>
-                    </div>
-
-                    <div className="border rounded-lg p-6 hover:shadow-md transition">
-                        <h3 className="font-semibold text-lg text-gray-800">
-                            SQL and Relational Databases 101
-                        </h3>
-                        <p className="text-gray-600 mt-2">
-                            IBM Cognitive Class
-                        </p>
-                    </div>
-
-                    <div className="border rounded-lg p-6 hover:shadow-md transition">
-                        <h3 className="font-semibold text-lg text-gray-800">
-                            Python for Beginners – Mastering the Essentials
-                        </h3>
-                        <p className="text-gray-600 mt-2">
-                            Online Certification
-                        </p>
-                    </div>
-
+                            {/* VERIFY LINK */}
+                            {cert.verifyLink && (
+                                <a
+                                    href={cert.verifyLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="
+                                        inline-flex items-center gap-2 mt-5
+                                        text-sm font-medium text-pink-600
+                                        hover:text-pink-700 transition
+                                    "
+                                >
+                                    Verify Certificate
+                                    <ExternalLink className="w-4 h-4" />
+                                </a>
+                            )}
+                        </motion.div>
+                    ))}
                 </div>
             </div>
         </section>

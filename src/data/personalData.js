@@ -180,6 +180,46 @@ export const portfolioData = {
     ],
 
 
+
+    certifications: [{
+            title: "Oracle Cloud Infrastructure (OCI) – AI Foundations Associate",
+            provider: "Oracle",
+            year: "2025",
+            verifyLink: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=4EE55136FBC54623FE1C8B554AB3876FCADEF4B7B9E93DE560FF0EDB84EA0E6E",
+        },
+        {
+            title: "Docker Foundations Professional Certificate",
+            provider: "Docker / LinkedIn Learning",
+            year: "2025",
+            verifyLink: "https://www.linkedin.com/learning/certificates/414dae6bafa7a19e6a8384c7e6505725911638ae87e61f81f0bf999bd3562039?trk=share_certificate",
+        },
+        {
+            title: "Microsoft Azure AI Essentials",
+            provider: "Microsoft / LinkedIn Learning",
+            year: "2025",
+            verifyLink: "https://www.linkedin.com/learning/certificates/a229be6fb21162d814cdc98f9368c540a098dd929804f910c3859449f1dca28e?trk=share_certificate",
+        },
+        {
+            title: "Full Stack Web Developer (105+ Hours)",
+            provider: "LinkedIn Learning",
+            year: "",
+            verifyLink: "https://www.linkedin.com/learning/certificates/9757a6ad1192c870761e9800c502fa2b6af07e9bba3508e42ad272a126624a87?trk=share_certificate",
+        },
+        {
+            title: "SQL and Relational Databases 101",
+            provider: "IBM Cognitive Class",
+            year: "",
+            verifyLink: "https://courses.cognitiveclass.ai/certificates/d5dcc95049e54ee9b17e3ca45feba752",
+        },
+        {
+            title: "Python for Beginners – Mastering the Essentials",
+            provider: "Scaler",
+            year: "",
+            verifyLink: "https://moonshot.scaler.com/s/sl/XJ4vIT04n1?_gl=1*1bmj9rg*_gcl_au*NzUyNjc5ODA4LjE3NTAwNzcwMzQ.*FPAU*NzUyNjc5ODA4LjE3NTAwNzcwMzQ.*_ga*OTI3MjczNzk2LjE3NTAwNzcwMzM.*_ga_53S71ZZG1X*czE3NTA0MTA0NDIkbzQkZzEkdDE3NTA0MjA0NjEkajI4JGwwJGgyMzA0Njg3Nzc",
+        },
+    ],
+
+
     /* =========================
     STRENGTHS
     ========================== */

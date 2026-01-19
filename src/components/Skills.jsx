@@ -7,25 +7,45 @@ const Skills = () => {
     const { skills_ui } = portfolioData;
 
     return (
-        <section id="skills" className="py-24 bg-white">
+        <section
+            id="skills"
+            className="
+                py-28 scroll-mt-24
+                bg-[var(--bg-main)]
+                transition-colors duration-300
+            "
+        >
             <div className="max-w-7xl mx-auto px-6">
 
-                {/* Heading */}
+                {/* ================= HEADING ================= */}
                 <motion.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
-                    className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900"
+                    className="
+                        text-3xl md:text-4xl font-bold text-center mb-6
+                        text-[var(--text-main)]
+                    "
                 >
                     Technical Skills
-                    <h3 className="mt-3 text-base text-gray-600 max-w-2xl mx-auto text-center">
-                        A comprehensive skill set enabling me to build scalable, AI-powered web applications end to end.
-                    </h3>
-
                 </motion.h2>
 
-                {/* Skills Grid */}
+                <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    viewport={{ once: true }}
+                    className="
+                        text-base text-center mb-16 max-w-2xl mx-auto
+                        text-[var(--text-muted)]
+                    "
+                >
+                    A comprehensive skill set enabling me to build scalable,
+                    AI-powered web applications end to end.
+                </motion.p>
+
+                {/* ================= SKILLS GRID ================= */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
                     {skills_ui.map((skill, index) => {
                         const CategoryIcon = skill.icon;
@@ -38,20 +58,32 @@ const Skills = () => {
                                 transition={{ duration: 0.5, delay: index * 0.05 }}
                                 whileHover={{ y: -6 }}
                                 viewport={{ once: true }}
-                                className="bg-white border rounded-2xl p-8 shadow-sm hover:shadow-lg transition"
+                                className="
+                                    rounded-2xl p-8 border shadow-sm
+                                    bg-[var(--bg-card)]
+                                    hover:shadow-lg
+                                    transition-all
+                                "
                             >
                                 {/* Header */}
                                 <div className="flex items-center gap-4 mb-6">
-                                    <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
+                                    <div
+                                        className="
+                                            w-12 h-12 rounded-xl
+                                            bg-blue-500/10
+                                            flex items-center justify-center
+                                        "
+                                    >
                                         <CategoryIcon className="w-6 h-6 text-blue-600" />
                                     </div>
-                                    <h3 className="font-semibold text-lg text-gray-900">
+
+                                    <h3 className="font-semibold text-lg text-[var(--text-main)]">
                                         {skill.title}
                                     </h3>
                                 </div>
 
-                                {/* Items with LEFT ICON */}
-                                <ul className="space-y-3 text-sm text-gray-700">
+                                {/* Skill Items */}
+                                <ul className="space-y-3 text-sm text-[var(--text-muted)]">
                                     {skill.items.map((item) => {
                                         const ItemIcon = skillIconMap[item];
 
@@ -59,16 +91,11 @@ const Skills = () => {
                                             <li key={item} className="flex items-center gap-3">
                                                 {ItemIcon && (
                                                     <ItemIcon
-                                                        className="
-                                                                w-4 h-4
-                                                                shrink-0
-                                                                transition-all
-                                                                duration-300
-                                                                group-hover:scale-110
-                                                                "
+                                                        className="w-4 h-4 shrink-0 transition-all duration-300"
                                                         style={{
                                                             color: skillColorMap[item] || "#6B7280",
-                                                            filter: "drop-shadow(0 0 6px rgba(0,0,0,0.15))",
+                                                            filter:
+                                                                "drop-shadow(0 0 6px rgba(0,0,0,0.15))",
                                                         }}
                                                     />
                                                 )}
@@ -87,4 +114,3 @@ const Skills = () => {
 };
 
 export default Skills;
-
