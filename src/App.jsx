@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import Certifications from "./components/Certifications";
 import Analytics from "./pages/Analytics";
 import ScrollToTop from "./components/ScrollToTop";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
               <Certifications />
               <Contact />
               <ScrollToTop />
+              <FloatingWhatsApp />
             </>
           }
         />
